@@ -1,0 +1,13 @@
+[aozora] 重い字（上位10）: -‥〇×heネ虔滝王
+family_e.py:81: RuntimeWarning: divide by zero encountered in log
+  nll["E2"] -= np.log(q2)
+family_e.py:82: RuntimeWarning: divide by zero encountered in log
+  nll["E2A"] -= np.log(mix(q2))
+[aozora] valid（100,000字）: 土台 4.744 / A 4.516
+  E1 {'rhos': 0.005, 'gammas': 0.3, 'valid': 4.736034769018591}
+  E1A {'rhos': 0.005, 'gammas': 1.0, 'valid': 4.5051999356778705}
+  E2 {'betas': 0.0, 'deltas': 0.3, 'valid': 4.743539880042776}
+  E2A {'betas': 0.0, 'deltas': 0.0, 'valid': 4.516302328214684}
+  E3 {'Ks': 30, 'Ls': 5, 'kappas': 0.0, 'valid': 4.743571540118762}
+  E3A {'Ks': 30, 'Ls': 5, 'kappas': 0.0, 'valid': 4.516302328214684}
+  test: 土台 5.048 / A 4.787 / E1 5.046 / E1A 4.789 / E2 5.048 / E2A 4.787 / E3 5.048 / E3A 4.787

@@ -1,0 +1,48 @@
+mix_all.py:129: RuntimeWarning: divide by zero encountered in log
+  v = float(-np.log(Pt[:, k]).mean() / LOG2)
+{
+ "corpus": "aozora",
+ "names": [
+  "sleep_dyn aozora_iid_48k",
+  "sleep_dyn aozora_iid_24k",
+  "4-gram",
+  "cache H=300",
+  "cache H=3000",
+  "spread H=30",
+  "spread H=300"
+ ],
+ "weights": {
+  "sleep_dyn aozora_iid_48k": 0.5999205893740283,
+  "sleep_dyn aozora_iid_24k": 0.3292786351929975,
+  "4-gram": 0.059007518032524894,
+  "cache H=300": 0.01121745464394995,
+  "cache H=3000": 1.836790134875831e-19,
+  "spread H=30": 0.0005582929332215582,
+  "spread H=300": 1.7509823264840303e-05
+ },
+ "valid": {
+  "mix": 3.7683957402961403
+ },
+ "test": {
+  "mix": 3.7793603013737025,
+  "single": {
+   "sleep_dyn aozora_iid_48k": 3.8732061328014944,
+   "sleep_dyn aozora_iid_24k": 3.976221018007027,
+   "4-gram": 5.047791590250191,
+   "cache H=300": null,
+   "cache H=3000": null,
+   "spread H=30": 13.372104597782805,
+   "spread H=300": 13.47581257340274
+  },
+  "drop_one": {
+   "sleep_dyn aozora_iid_48k": 3.925487702796436,
+   "sleep_dyn aozora_iid_24k": 3.8271800262432607,
+   "4-gram": 3.7910127317286135,
+   "cache H=300": 3.7854365278739537,
+   "cache H=3000": 3.77936031073983,
+   "spread H=30": 3.7793823497360126,
+   "spread H=300": 3.7793598493592584
+  }
+ },
+ "test_counted": 315264
+}

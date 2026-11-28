@@ -1,0 +1,26 @@
+[aozora] 単位 4490（合体 300）・1字あたり 0.764 単位 → 128マス ≈ 168 字
+  step 1000: valid 5.5267（8067s）
+  step 2000: valid 4.8025（10867s）
+  step 3000: valid 4.5909（11838s）
+  step 4000: valid 4.4650（13150s）
+  step 5000: valid 4.3548（14112s）
+  step 6000: valid 4.2883（15148s）
+  step 7000: valid 4.2483（16287s）
+  step 8000: valid 4.2089（17268s）
+  step 9000: valid 4.1700（18295s）
+  step 10000: valid 4.1571（19286s）
+  step 11000: valid 4.1364（20373s）
+  step 12000: valid 4.1093（21333s）
+  step 13000: valid 4.1006（22351s）
+  step 14000: valid 4.0699（23387s）
+  step 15000: valid 4.0709（24380s）
+  step 16000: valid 4.0526（25491s）
+  step 17000: valid 4.0456（26502s）
+  step 18000: valid 4.0483（27584s）
+  step 19000: valid 4.0178（28581s）
+  step 20000: valid 4.0213（29659s）
+  step 21000: valid 4.0142（30800s）
+  step 22000: valid 4.0134（31791s）
+  step 23000: valid 4.0106（32868s）
+  step 24000: valid 4.0103（33934s）
+[aozora] 恒星単位 RNN: 最良 step 24000 valid 4.0103 test 4.1818

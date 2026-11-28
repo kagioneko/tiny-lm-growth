@@ -1,0 +1,9 @@
+[aozora] 静的 valid 4.0113
+  valid none|N0|R0|lr3e-05: 3.6741（47s）
+  valid none|N0|R0|lr0.0001: 3.6497（47s）
+  valid none|N0|R0|lr0.0003: 3.8618（46s）
+  valid train|N16|R16|lr0.0001: 3.6038（136s）
+  valid train|N8|R16|lr0.0001: 3.5999（227s）
+[aozora] test static ('none', 0, 0, 0.0): 4.1782
+[aozora] test dynamic ('none', 0, 0, 0.0001): 3.9483
+[aozora] test dynamic_sleep ('train', 8, 16, 0.0001): 3.8631

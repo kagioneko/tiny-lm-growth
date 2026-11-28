@@ -1,0 +1,2 @@
+[aozora] quantum: 自分の valid 最良 k=2 β=0.8 α=0.0 μ=0.1 → valid 4.6720  test 4.8713
+[aozora] classical: 自分の valid 最良 k=3 β=0.8 α=0.0 μ=0.1 → valid 4.6697  test 4.8652

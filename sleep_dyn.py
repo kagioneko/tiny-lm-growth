@@ -102,6 +102,9 @@ def main():
                 grid.append({"source": source, "N": N, "R": R, "lr": lr})
     for N, R in ((16, 8), (32, 16), (16, 16)):          # 第2弾: train が端（N 小・R 大）で最良だったので広げる
         grid.append({"source": "train", "N": N, "R": R, "lr": lr})
+    if os.environ.get("LM_SLEEP_EXTRA") == "1":          # 第3弾: まだ端（N=16・R=16）が最良だったのでさらに広げる
+        for N, R in ((8, 16), (16, 32), (8, 32)):
+            grid.append({"source": "train", "N": N, "R": R, "lr": lr})
     for cfg in grid:
         kk = key(cfg)
         if kk in res["valid"]:

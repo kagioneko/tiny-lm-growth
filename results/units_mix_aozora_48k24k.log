@@ -1,0 +1,26 @@
+[aozora] GPT_48k valid 用意済み（units_sd_48k_aozora_valid.npy）
+[aozora] GPT_48k test 用意済み（units_sd_48k_aozora_test.npy）
+[aozora] GPT_24k valid 用意済み（units_sd_aozora_valid.npy）
+[aozora] GPT_24k test 用意済み（units_sd_aozora_test.npy）
+{
+ "weights": {
+  "gpt_48k": 0.5497506068983339,
+  "gpt_24k": 0.3979777979915499,
+  "ngram": 0.04070636390569296,
+  "cache25": 0.005428186092021397,
+  "cache230": 0.004864854987473757,
+  "cache2300": 2.14223184956071e-14,
+  "spread25": 0.0012721900742775467,
+  "uniform": 5.0632566754345646e-11
+ },
+ "valid": {
+  "gpt_48k_only": 3.599893412842988,
+  "gpt_24k_only": 3.660401678070235,
+  "mix": 3.4935149482599868
+ },
+ "test": {
+  "gpt_48k_only": 3.863068674124026,
+  "gpt_24k_only": 3.9006712154943646,
+  "mix": 3.7298527769402092
+ }
+}

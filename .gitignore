@@ -10,3 +10,9 @@ results/fix1/
 checkpoints_repro/
 results_repro/
 results_shipped/
+results/*.done
+results/next/
+results/*nanbug*
+results/tok2/
+*.npy
+results/*.meta.json

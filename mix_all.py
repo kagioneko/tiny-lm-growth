@@ -24,6 +24,9 @@ LOG2 = math.log(2)
 CACHE_HS = [300, 3000]
 DYN = os.environ.get("LM_MIX_DYN") == "1"
 DYN_PREFIX = os.environ.get("LM_MIX_PREFIX", "dyn")       # sleep_dyn にすると睡眠＋動的評価版を混ぜる
+# 伝染LM（family_c.py の C2）の「広がり分布」も部品に足す: 出た字の共起相手（正の PMI を行正規化）が半減期 H で残る
+SPREAD_HS = [int(h) for h in os.environ.get("LM_MIX_SPREAD", "").split(",") if h]
+SPREAD_W = None                                            # main で作る（共起 ±50字の PPMI）
 CORPUS = os.environ.get("LM_CORPUS", "aozora")
 NAMES = [pathlib.Path(p).stem for p in sys.argv[1:]]
 
@@ -57,7 +60,27 @@ def components(models, base, ids, split):
     pc = cache_probs(ids, CACHE_HS)[:, mask]
     for row in pc:
         cols.append(np.where(np.isnan(row), cols[0], row))
+    for row in spread_probs(ids, SPREAD_HS)[:, mask]:
+        cols.append(np.where(np.isnan(row), cols[0], row))
     return np.stack(cols, 1)                    # (N, K)
+
+
+def spread_probs(ids, Hs):
+    """各位置 t で、それまでに出た字（t より前）からの広がり分布が ids[t] に与える確率 (nH, T)。最初の位置は nan。"""
+    out = np.full((len(Hs), len(ids)), np.nan)
+    if not Hs:
+        return out
+    dec = np.array([0.5 ** (1.0 / h) for h in Hs])[:, None]
+    sp = np.zeros((len(Hs), SPREAD_W.shape[0]))
+    S = np.zeros((len(Hs), 1))
+    L = ids.tolist()
+    for t, c in enumerate(L):
+        if t > 0:
+            out[:, t] = sp[:, c] / S[:, 0]
+        sp *= dec
+        sp += SPREAD_W[c][None, :]
+        S = S * dec + 1.0
+    return out
 
 
 def em(P, iters=200):
@@ -92,7 +115,11 @@ def main():
     order = json.loads(pathlib.Path(f"results/memory_{corpus}.json").read_text())["order"]
     base = NgramBase(tr, len(itos), order)
     # order は文脈長（直前 order 字）なので n-gram の n = order+1
-    names = [((DYN_PREFIX + " ") if DYN else "") + n for n in NAMES] + [f"{order + 1}-gram"] + [f"cache H={h}" for h in CACHE_HS]
+    names = [((DYN_PREFIX + " ") if DYN else "") + n for n in NAMES] + [f"{order + 1}-gram"] + [f"cache H={h}" for h in CACHE_HS] + [f"spread H={h}" for h in SPREAD_HS]
+    if SPREAD_HS:
+        global SPREAD_W
+        from family_c import build_networks, pmi_matrix
+        SPREAD_W, _ = build_networks(pmi_matrix(tr, len(itos), 50))
     Pv = components(models, base, va, "valid")
     assert Pv.shape[1] == len(names), (Pv.shape, names)
     w = em(Pv)
@@ -109,7 +136,7 @@ def main():
         keep = [j for j in range(len(names)) if j != k]
         res["test"]["drop_one"][n] = bpc(Pt[:, keep], em(Pv[:, keep]))
     print(json.dumps(res, ensure_ascii=False, indent=1), flush=True)
-    pathlib.Path(f"results/mix_all_{corpus}{('_' + DYN_PREFIX) if DYN else ''}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+    pathlib.Path(f"results/mix_all_{corpus}{('_' + DYN_PREFIX) if DYN else ''}{'_spread' if SPREAD_HS else ''}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

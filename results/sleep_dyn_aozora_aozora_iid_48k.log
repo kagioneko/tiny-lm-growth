@@ -12,3 +12,7 @@
 [aozora_iid_48k] valid train|N32|R16|lr3e-05: 3.8643  (645s)
 [aozora_iid_48k] valid train|N16|R16|lr3e-05: 3.8600  (639s)
 [aozora_iid_48k] 選んだ設定 train|N16|R16|lr3e-05 → test 3.8761
+[aozora_iid_48k] valid train|N8|R16|lr3e-05: 3.8590  (993s)
+[aozora_iid_48k] valid train|N16|R32|lr3e-05: 3.8665  (1091s)
+[aozora_iid_48k] valid train|N8|R32|lr3e-05: 3.8748  (1816s)
+[aozora_iid_48k] 選んだ設定 train|N8|R16|lr3e-05 → test 3.8732

@@ -1,0 +1,20 @@
+[aozora] 土台 valid 4.7436
+[aozora] r=0.05 T=0.7 晩1: valid 4.7687（40s）
+[aozora] r=0.05 T=0.7 晩2: valid 4.7927（40s）
+[aozora] r=0.05 T=0.7 晩3: valid 4.8103（40s）
+[aozora] r=0.05 T=1.0 晩1: valid 4.7644（38s）
+[aozora] r=0.05 T=1.0 晩2: valid 4.7841（38s）
+[aozora] r=0.05 T=1.0 晩3: valid 4.8034（40s）
+[aozora] r=0.05 T=1.3 晩1: valid 4.7564（42s）
+[aozora] r=0.05 T=1.3 晩2: valid 4.7693（43s）
+[aozora] r=0.05 T=1.3 晩3: valid 4.7802（44s）
+[aozora] r=0.2 T=0.7 晩1: valid 4.8363（93s）
+[aozora] r=0.2 T=0.7 晩2: valid 4.9103（95s）
+[aozora] r=0.2 T=0.7 晩3: valid 4.9419（96s）
+[aozora] r=0.2 T=1.0 晩1: valid 4.8181（81s）
+[aozora] r=0.2 T=1.0 晩2: valid 4.8813（81s）
+[aozora] r=0.2 T=1.0 晩3: valid 4.9379（87s）
+[aozora] r=0.2 T=1.3 晩1: valid 4.7889（92s）
+[aozora] r=0.2 T=1.3 晩2: valid 4.8247（99s）
+[aozora] r=0.2 T=1.3 晩3: valid 4.8571（102s）
+[aozora] test: 土台 5.0477 / 夢 5.0477（{'r': 0, 'T': 1.0, 'g': 0, 'bpc': 4.743571540118762}）
