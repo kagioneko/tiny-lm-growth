@@ -41,7 +41,7 @@ def main():
     model, ctx = make_model(len(units), d["arch"])          # GPT でも Transformer なしの RNN でも
     model.load_state_dict(d["state"])
     init = {k: v.clone() for k, v in model.state_dict().items()}
-    lens = np.array([len(s) for s in units])
+    lens = np.array([1 if i == 0 else len(s) for i, s in enumerate(units)])   # 0 は <unk>＝1字（"<unk>" の5字ではない。2026-11-29 訂正）
     texts = load()
     itos, stoi = build_vocab(texts["train"])
     tr_c, va_c, te_c = (encode(texts[k], stoi) for k in ("train", "valid", "test"))

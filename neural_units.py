@@ -74,7 +74,7 @@ def main():
     merges = learn_merges(tr_c[:st.get("merge_learn_chars", 1000000)], V, cfg["M"], cfg["Lmax"])[0]
     Vt = V + len(merges)
     unit_str = ["".join(expand(u, merges, V, itos)) for u in range(Vt)]
-    lens = np.array([len(s) for s in unit_str])
+    lens = np.array([1 if i == 0 else len(s) for i, s in enumerate(unit_str)])   # 0 は <unk>＝1字（"<unk>" の5字ではない。2026-11-29 訂正）
     tr, va, te = segment(tr_c, merges), segment(va_c[:a.valid_limit], merges), segment(te_c, merges)
     print(f"[{corpus}] 単位 {Vt}（合体 {len(merges)}）・1字あたり {len(tr) / len(tr_c):.3f} 単位 → 128マス ≈ {128 * len(tr_c) / len(tr):.0f} 字",
           flush=True)

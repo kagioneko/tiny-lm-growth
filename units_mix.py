@@ -55,7 +55,7 @@ def main():
         if ref is None:
             ref = d
             units = d["units"]; Vt = len(units)
-            lens = np.array([len(s) for s in units])
+            lens = np.array([1 if i == 0 else len(s) for i, s in enumerate(units)])   # 0 は <unk>＝1字（"<unk>" の5字ではない。2026-11-29 訂正）
             merges = [tuple(m) for m in d["merges"]]
             tr, ids = segment(tr_c, merges), {"valid": segment(va_c[:vlim], merges), "test": segment(te_c, merges)}
         elif d["merges"] != ref["merges"] or d["units"] != ref["units"]:
@@ -85,7 +85,8 @@ def main():
 
     base = NgramBase(tr, Vt, 2)
     W, _ = build_networks(pmi_matrix(tr, Vt, 40))
-    res = {"corpus": corpus, "gpts": cfgs, "cache_hs": CACHE_HS, "spread_h": SPREAD_H}
+    res = {"corpus": corpus, "gpts": cfgs, "cache_hs": CACHE_HS, "spread_h": SPREAD_H,
+           "unk_counts_as_one_char": True}   # 2026-11-29 の訂正後の数え方で計算した印
     P, nch = {}, {}
     for split in ("valid", "test"):
         sc = EK.Scorer(base, ids[split], W)              # 配列の i 番目 = ids[i+1] の確率

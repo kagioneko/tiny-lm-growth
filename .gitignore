@@ -16,3 +16,4 @@ results/*nanbug*
 results/tok2/*.done
 *.npy
 results/*.meta.json
+results/*.before_unkfix.json
