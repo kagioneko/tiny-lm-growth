@@ -1,0 +1,42 @@
+{
+ "corpus": "aozora",
+ "arch": "rnn",
+ "tokenizer": {
+  "M": 0,
+  "Lmax": 4,
+  "merges": 0,
+  "units": 4190
+ },
+ "units": 4190,
+ "params": 6009856,
+ "steps": 4000,
+ "unit_per_char": 1.0,
+ "best": {
+  "step": 4000,
+  "valid_bpc": 4.5168887056039635,
+  "test_bpc": 4.71643408958943
+ },
+ "curve": [
+  {
+   "step": 1000,
+   "valid_bpc": 5.064044996394283,
+   "sec": 1207.1
+  },
+  {
+   "step": 2000,
+   "valid_bpc": 4.729056086069692,
+   "sec": 2180.7
+  },
+  {
+   "step": 3000,
+   "valid_bpc": 4.550746822198799,
+   "sec": 3253.0
+  },
+  {
+   "step": 4000,
+   "valid_bpc": 4.5168887056039635,
+   "sec": 4312.3
+  }
+ ],
+ "sec": 4352.9
+}

@@ -9,7 +9,8 @@ mkdir -p results/tok2 checkpoints/tok2
 for arch in gpt rnn; do
   for M in 300 1000 0 3000 10000; do
     OUT=results/tok2/${arch}_L4_M${M}.json
-    [ -e $OUT ] && continue
+    # 結果と重みの両方があるときだけ飛ばす（公開リポジトリを clone した直後は重みが無い）
+    [ -e $OUT ] && [ -e checkpoints/tok2/${arch}_L4_M${M}.pt ] && continue
     log "start tok2 ${arch} L4 M${M}"
     if LM_CORPUS=aozora LM_TOK_M=$M LM_TOK_LMAX=4 LM_THREADS=6 nice -n 19 $PY neural_units.py --arch $arch --steps 4000 --eval-every 1000 \
          --valid-limit 100000 --save checkpoints/tok2/${arch}_L4_M${M}.pt --out $OUT > results/tok2/${arch}_L4_M${M}.log 2>&1; then

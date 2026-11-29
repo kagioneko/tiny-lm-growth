@@ -1,0 +1,6 @@
+[aozora] 単位 7190（合体 3000）・1字あたり 0.565 単位 → 128マス ≈ 227 字
+  step 1000: valid 5.2842（1068s）
+  step 2000: valid 4.8500（2167s）
+  step 3000: valid 4.6793（3208s）
+  step 4000: valid 4.6439（4330s）
+[aozora] 恒星単位 RNN: 最良 step 4000 valid 4.6439 test 4.8229

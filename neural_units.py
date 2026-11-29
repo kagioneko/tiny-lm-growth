@@ -109,7 +109,9 @@ def main():
                 "arch": ({"kind": "rnn", "ctx": a.ctx, "d": a.d, "layers": a.layers, "drop": a.drop} if a.arch == "rnn"
                          else {"ctx": a.ctx, "d": a.d, "layers": a.layers, "heads": a.heads, "drop": a.drop}), "best": dict(best)}, a.save)
     best["test_bpc"] = bpc_units(model, te, a.ctx, lens)
-    out = {"corpus": corpus, "arch": a.arch, "stellar": cfg, "units": Vt, "params": n_params, "steps": a.steps,
+    # 実際に使ったトークナイザー（恒星LMの元の結果 bpc などは引き継がない。2026-11-29 Codex 公開前レビュー）
+    tok = {"M": cfg["M"], "Lmax": cfg["Lmax"], "merges": len(merges), "units": Vt}
+    out = {"corpus": corpus, "arch": a.arch, "tokenizer": tok, "units": Vt, "params": n_params, "steps": a.steps,
            "unit_per_char": len(tr) / len(tr_c), "best": best, "curve": curve, "sec": round(time.time() - t0, 1)}
     pathlib.Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     pathlib.Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=1))

@@ -13,6 +13,6 @@ results_shipped/
 results/*.done
 results/next/
 results/*nanbug*
-results/tok2/
+results/tok2/*.done
 *.npy
 results/*.meta.json

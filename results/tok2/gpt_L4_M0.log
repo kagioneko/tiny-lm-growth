@@ -1,0 +1,6 @@
+[aozora] 単位 4190（合体 0）・1字あたり 1.000 単位 → 128マス ≈ 128 字
+  step 1000: valid 5.4144（1201s）
+  step 2000: valid 4.9557（2414s）
+  step 3000: valid 4.7524（3463s）
+  step 4000: valid 4.7148（4392s）
+[aozora] 恒星単位 GPT: 最良 step 4000 valid 4.7148 test 4.9005
