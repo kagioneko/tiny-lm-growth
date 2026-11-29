@@ -23,6 +23,7 @@ LM_CORPUS=aozora python dyn_eval.py checkpoints/aozora.pt
 ```
 
 - 教材本文・学習済みの重みは同梱していません（`data/` の本文と `checkpoints/` は git 管理外）。`results/` には実験時の数値と図があります。
+- **遊べるページと重み（2026-11-30）**: 青空文庫で育てた3匹（字の GPT 48000回・恒星単位の GPT 48000回・minGRU 24000回）の重みを Hugging Face の [kagioneko/tiny-lm-growth](https://huggingface.co/kagioneko/tiny-lm-growth)（safetensors＋JSON、MIT）に置き、ブラウザだけで文章を書かせたり当てさせたりできるページを [kagioneko/tiny-lm-play](https://huggingface.co/spaces/kagioneko/tiny-lm-play)（ONNX＋onnxruntime-web）に置きました。重みを固定したまま読んだ青空 test 全体の bits/char は、それぞれ 4.139・4.191・4.195。
 - 青空文庫の分割は作品単位（ID 順に10本に1本ずつ test・valid）。異稿・近い作品（例: 「風の又三郎」と「風野又三郎」）は別作品として扱うため、本文の混入を確かめた: test の30字の並び（7字おきに採取）が train に出る割合は 0.00%、valid は 0.05%（どの作品も 2% 未満）。
 - **青空文庫の主要な結果を一から再現**するには `tmux new -d -s repro ./reproduce_aozora.sh`（取得 → はしご → GPT 24000/48000回 → キャッシュ → 全部混ぜ → 動的評価 → 睡眠＋動的評価 → LLM を依存の順に実行。出力は `results_repro/`、同梱の `results/` は上書きしない。合計で CPU 数十時間）。実行中は `results/` を一時的に `results_repro/` へのリンクに差し替えるので、**他の実験と同時に動かさないでください**。強制終了で `results_shipped/` が残ったときは、`results` が `results_repro/` へのリンクであることを `ls -l results` で確かめてから `rm results && mv results_shipped results` で元に戻せます。取得した教材が実験時と同じかは `cd data/aozora && sha256sum -c ../../aozora_sha256.txt` で確かめられます。
 - `run_*.sh` は実験時に使った実行記録です（Zenn 教材も前提にしています）。各段は**結果ファイルがあれば飛ばす**作りなので、同梱の `results/` があるとそのまま飛ばされます。
